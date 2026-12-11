@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico Digital · Arte en su Jardín</title>
+<meta name="description" content="Diagnóstico Digital de Arte en su Jardín: resultados reales de su Instagram, las fugas que hoy no se ven y el sistema comercial que las cierra. Preparado por ImpulData.">
+<meta name="theme-color" content="#070B15">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Identidad visual de diagnósticos ImpulData (base: Diagnóstico Dra. Valerie Salazar, v9) */
+  :root{
+    --bg:#070B15; --bg2:#0A1020; --card:#111a2e; --ink:#F4F6FB; --muted:#8A93AB; --faint:#565F76;
+    --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+    --orange:#EC8B2E; --green:#4FE3A1;
+    --metal-card:linear-gradient(158deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,.015) 34%,rgba(0,0,0,.14) 100%);
+    --metal-hi:inset 0 1px 0 rgba(255,255,255,.10), inset 0 0 0 1px rgba(255,255,255,.02);
+    --orange-grad:linear-gradient(135deg,#FBC98A 0%,#F6A24A 30%,#EC8B2E 58%,#B5641A 100%);
+    --orange-text:linear-gradient(180deg,#FDE2B6 0%,#F4A24C 48%,#C06E22 100%);
+    --green-grad:linear-gradient(135deg,#BFFFE4 0%,#5FEBAE 40%,#2FB07C 100%);
+    --green-text:linear-gradient(180deg,#D6FFEF 0%,#5FEBAE 50%,#2AA175 100%);
+    --radius:18px; --shadow:0 18px 44px rgba(0,0,0,.5);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;background:#070B15}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;
+    background:radial-gradient(1200px 700px at 78% -8%, rgba(236,139,46,.10), transparent 60%),radial-gradient(900px 600px at 0% 100%, rgba(79,227,161,.08), transparent 55%),linear-gradient(180deg,#070B15 0%,#0A1020 60%,#070A13 100%);
+    background-attachment:fixed}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(rgba(255,255,255,.045) 1px, transparent 1px);background-size:26px 26px;opacity:.5}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+  .section{padding:44px 0;position:relative;z-index:1}
+  .alt{background:var(--bg2)}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.1;letter-spacing:-.01em;font-weight:700}
+  h1{font-size:clamp(32px,7.5vw,56px)}
+  h2{font-size:clamp(24px,5vw,34px);margin-bottom:8px}
+  .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin-bottom:14px;background:var(--orange-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .eyebrow.g{background:var(--green-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+  p.lead{font-size:17px;color:var(--muted)}
+  .orange{background:var(--orange-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .grn{background:var(--green-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .src{font-size:11px;color:var(--faint);margin-top:14px}
+  /* header */
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 0 8px}
+  .brand{display:flex;align-items:center;gap:9px;font-family:'Space Grotesk';font-weight:700;letter-spacing:.14em;font-size:14px}
+  .brand .bico{width:26px;height:26px;border-radius:7px;display:block}
+  .top .r{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:right}
+  /* hero */
+  .hero{padding-top:14px;padding-bottom:10px}
+  .hero h1{text-shadow:0 2px 30px rgba(0,0,0,.4)}
+  .hero p{color:#AEB6C8;font-size:18px;margin-top:18px;max-width:640px}
+  .clogo{display:inline-flex;align-items:center;gap:12px;margin-bottom:18px;padding:8px 16px 8px 12px;border-radius:16px;border:1px solid var(--line);background:var(--metal-card);box-shadow:var(--metal-hi)}
+  .clogo img{height:72px;width:auto;display:block}
+  .clogo span{font-size:12.5px;color:#C2CADC}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .meta span{background:var(--metal-card);border:1px solid var(--line);color:#C2CADC;font-size:12.5px;padding:6px 12px;border-radius:999px;box-shadow:var(--metal-hi)}
+  /* slot media */
+  .slot{position:relative;border:1px solid rgba(236,139,46,.32);border-radius:var(--radius);padding:30px 22px;text-align:center;overflow:hidden;background:linear-gradient(158deg,rgba(236,139,46,.12),rgba(236,139,46,.03) 45%,rgba(0,0,0,.18));box-shadow:var(--metal-hi),0 14px 36px rgba(0,0,0,.4)}
+  .slot.v{border-color:rgba(79,227,161,.32);background:linear-gradient(158deg,rgba(79,227,161,.12),rgba(79,227,161,.03) 45%,rgba(0,0,0,.18))}
+  .slot::after{content:"";position:absolute;top:0;left:-30%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.07),transparent);transform:skewX(-18deg);pointer-events:none}
+  .slot .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#1a1200;background:var(--orange-grad);padding:5px 13px;border-radius:999px;margin-bottom:12px;box-shadow:0 4px 14px rgba(236,139,46,.4)}
+  .slot.v .tag{color:#042016;background:var(--green-grad);box-shadow:0 4px 14px rgba(79,227,161,.35)}
+  .slot h3{font-size:19px;margin-bottom:6px}
+  .slot p{color:#AEB6C8;font-size:14px;max-width:560px;margin:0 auto}
+  .frame{margin-top:16px;aspect-ratio:16/9;border-radius:12px;background:linear-gradient(160deg,#0e1526,#070b14);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:13px;box-shadow:var(--metal-hi);position:relative}
+  .frame.vert{aspect-ratio:9/16;max-width:230px;margin-left:auto;margin-right:auto}
+  .frame.big{max-width:300px}
+  .frame.media{padding:0;overflow:hidden;background:#000}
+  .frame.media video,.frame.media img{width:100%;height:100%;object-fit:cover;display:block}
+  .frame.sq{aspect-ratio:4/5}
+  .trip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .trip .frame{margin-top:0}
+  .cap{font-size:12px;color:#AEB6C8;margin-top:8px;line-height:1.35}
+  .cap b{color:var(--ink)}
+  /* indicadores */
+  .ind{background:var(--metal-card),linear-gradient(180deg,var(--card),#0d1424);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--metal-hi),var(--shadow)}
+  .ind .row{display:grid;grid-template-columns:48px 1fr;gap:4px;padding:16px 18px;border-bottom:1px solid var(--line);align-items:start}
+  .ind .row:last-child{border-bottom:0}
+  .ind .num{font-family:'Space Grotesk';font-weight:700;font-size:15px;letter-spacing:.06em;background:var(--orange-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .ind .t{font-family:'Space Grotesk';font-weight:600;font-size:16px}
+  .ind .d{grid-column:2;color:var(--muted);font-size:14px;margin-top:2px}
+  .ind .d.bad{color:#f0a3b4} .ind .d.good{color:#8ef0c4}
+  .ind ul{grid-column:2;list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:5px}
+  .ind li{font-size:13.5px;color:#C3CAD9;padding-left:16px;position:relative}
+  .ind li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px rgba(79,227,161,.6)}
+  .costo{margin-top:16px;padding:16px 18px;border-radius:14px;border:1px solid rgba(240,163,180,.35);background:linear-gradient(158deg,rgba(240,100,130,.12),rgba(0,0,0,.14));font-size:14.5px;color:#E7C3CC}
+  .costo b{color:#fff}
+  /* metricas */
+  .mx{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  .mx.three{grid-template-columns:repeat(3,1fr)}
+  .mx .c{position:relative;border-radius:var(--radius);padding:24px;border:1px solid var(--line2);overflow:hidden;box-shadow:var(--metal-hi),var(--shadow)}
+  .mx .c.o{background:linear-gradient(150deg,rgba(236,139,46,.28),rgba(236,139,46,.05) 42%,rgba(0,0,0,.2));border-color:rgba(236,139,46,.45)}
+  .mx .c.g{background:linear-gradient(150deg,rgba(79,227,161,.24),rgba(79,227,161,.04) 42%,rgba(0,0,0,.2));border-color:rgba(79,227,161,.4)}
+  .mx .c.r{background:linear-gradient(150deg,rgba(240,100,130,.22),rgba(240,100,130,.04) 42%,rgba(0,0,0,.2));border-color:rgba(240,130,155,.4)}
+  .mx .c::after{content:"";position:absolute;top:-40%;right:-20%;width:70%;height:120%;background:radial-gradient(closest-side,rgba(255,255,255,.10),transparent);pointer-events:none}
+  .mx .n{font-family:'Space Grotesk';font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1}
+  .mx .c.o .n{background:var(--orange-text);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px rgba(236,139,46,.3))}
+  .mx .c.g .n{background:var(--green-text);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px rgba(79,227,161,.3))}
+  .mx .c.r .n{color:#F5A3B6}
+  .mx .l{color:#AEB6C8;font-size:13.5px;margin-top:8px}
+  .mx h3{font-size:18px;margin-bottom:6px}
+  .mx p{color:#C3CAD9;font-size:14px}
+  /* antes/despues */
+  .ba{margin-top:18px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:linear-gradient(160deg,#0e1526,#070b14);box-shadow:var(--metal-hi),var(--shadow)}
+  .ba .r{display:grid;grid-template-columns:1.3fr .8fr .8fr .9fr .7fr;gap:8px;align-items:center;padding:13px 16px;border-top:1px solid var(--line);font-size:14px}
+  .ba.c4 .r{grid-template-columns:1.3fr .9fr .9fr .8fr}
+  .ba .r.hd{border-top:0;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;line-height:1.3}
+  .ba .b{color:#AEB6C8}.ba .a{font-weight:800;color:var(--ink);font-size:17px}.ba .up{color:var(--green);font-weight:800;text-align:right}
+  .ba .zero{color:#f0a3b4;font-weight:700;text-align:right;font-size:12.5px}
+  .ba .note{padding:12px 16px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);line-height:1.45}
+  /* grafica */
+  .chart{margin-top:18px;border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px 14px;background:var(--metal-card),linear-gradient(180deg,var(--card),#0d1424);box-shadow:var(--metal-hi),var(--shadow)}
+  .chart h3{font-size:17px;margin-bottom:2px}
+  .chart .sub{font-size:13px;color:var(--muted)}
+  .bars{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:6px;align-items:end;height:220px;margin-top:26px;border-bottom:1px solid var(--line2);position:relative}
+  .bar{position:relative;background:linear-gradient(180deg,#2a3550,#1a2236);border-radius:6px 6px 0 0;min-height:3px}
+  .bar.us{background:linear-gradient(180deg,#BFFFE4,#4FE3A1 40%,#2AA175);box-shadow:0 0 18px rgba(79,227,161,.35)}
+  .bar i{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:700 11px 'Space Grotesk',sans-serif;color:var(--muted);font-style:normal;padding-bottom:4px;white-space:nowrap}
+  .bar.us i{color:var(--green);font-size:12.5px}
+  .avg{position:absolute;left:0;right:0;border-top:2px dashed rgba(236,139,46,.75)}
+  .avg em{position:absolute;right:0;bottom:3px;font:700 11px 'Space Grotesk',sans-serif;color:#F6A24A;font-style:normal}
+  .lbls{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:6px;margin-top:6px}
+  .lbls span{font-size:11px;color:var(--faint);text-align:center;white-space:nowrap}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:12px;color:var(--muted)}
+  .legend b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  /* tops */
+  .tops{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .topi{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:linear-gradient(158deg,rgba(255,255,255,.05),rgba(0,0,0,.12)),var(--card);box-shadow:var(--metal-hi)}
+  .topi span{font-weight:600;font-size:14.5px}
+  .topi small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
+  .topi b{font-family:'Space Grotesk';font-size:22px;background:var(--green-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+  /* cards */
+  .card{background:linear-gradient(158deg,rgba(255,255,255,.05),rgba(255,255,255,.012) 40%,rgba(0,0,0,.12)),var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:11px;display:flex;gap:13px;align-items:flex-start;box-shadow:var(--metal-hi)}
+  .card .ic{flex:0 0 36px;width:36px;height:36px;border-radius:10px;background:var(--green-grad);color:#042016;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Space Grotesk';box-shadow:0 4px 12px rgba(79,227,161,.3),var(--metal-hi)}
+  .card .ic.o{background:var(--orange-grad);color:#231400;box-shadow:0 4px 12px rgba(236,139,46,.3),var(--metal-hi)}
+  .card h3{font-size:15.5px;margin-bottom:2px} .card p{font-size:13.5px;color:var(--muted)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .grid2 .card{margin-bottom:0}
+  /* flujo */
+  .flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin-top:8px}
+  .flow .b{flex:1;min-width:150px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:linear-gradient(158deg,rgba(255,255,255,.05),rgba(0,0,0,.12)),var(--card);box-shadow:var(--metal-hi)}
+  .flow .b .k{font-family:'Space Grotesk';font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px;background:var(--orange-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .flow .b .v{font-weight:600;font-size:15px}
+  .flow .b p{font-size:13px;color:var(--muted);margin-top:4px}
+  .flow .ar{display:flex;align-items:center;color:var(--orange);font-size:20px}
+  .illu{display:inline-block;margin-top:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  /* garantia */
+  .guar{position:relative;border:1px solid rgba(79,227,161,.4);border-radius:var(--radius);padding:26px 24px;margin-top:8px;overflow:hidden;background:linear-gradient(135deg,rgba(79,227,161,.16),#0b2a20 45%,#0a1526);box-shadow:var(--metal-hi),0 0 40px rgba(79,227,161,.12),var(--shadow)}
+  .guar h3{font-size:clamp(20px,3.6vw,26px);line-height:1.22}
+  .guar p{color:#AEB6C8;margin-top:10px;font-size:15px}
+  /* planes — paleta diagnósticos v9: lima / magenta / dorado */
+  .offer{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:9px 18px;border-radius:999px;border:1.5px solid rgba(255,31,107,.75);color:#FF8AB4;font-family:'Space Grotesk';font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(135deg,rgba(255,31,107,.14),rgba(255,31,107,.03));box-shadow:0 0 26px rgba(255,31,107,.18),inset 0 1px 0 rgba(255,255,255,.08)}
+  .offer .dot{width:8px;height:8px;border-radius:50%;background:#FF1F6B;box-shadow:0 0 10px #FF1F6B;animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.3}}
+  .plans{display:flex;flex-direction:column;gap:34px;margin-top:34px}
+  .plan{position:relative;border:1px solid var(--line);border-radius:22px;padding:38px 22px 22px;background:linear-gradient(158deg,rgba(255,255,255,.06),rgba(0,0,0,.16)),var(--card);box-shadow:var(--metal-hi),var(--shadow)}
+  .plan.std{--tier:#D4FF3A;--tier-soft:rgba(212,255,58,.15);border-color:rgba(212,255,58,.42);box-shadow:var(--metal-hi),0 0 30px rgba(212,255,58,.08),var(--shadow)}
+  .plan.reco{--tier:#FF4D8A;--tier-soft:rgba(255,31,107,.18);border:1.5px solid rgba(255,31,107,.75);background:linear-gradient(158deg,rgba(255,31,107,.12),rgba(255,255,255,.02) 42%,rgba(0,0,0,.18)),var(--card);box-shadow:var(--metal-hi),0 0 0 5px rgba(255,31,107,.07),0 0 52px rgba(255,31,107,.24),var(--shadow)}
+  .plan.vip{--tier:#FFD25A;--tier-soft:rgba(255,210,90,.18);border:1.5px solid rgba(233,164,22,.75);background:linear-gradient(158deg,rgba(255,210,90,.12),rgba(255,255,255,.02) 42%,rgba(0,0,0,.18)),var(--card);box-shadow:var(--metal-hi),0 0 0 5px rgba(255,210,90,.06),0 0 52px rgba(255,194,74,.2),var(--shadow)}
+  .badge{position:absolute;top:0;left:20px;transform:translateY(-50%);display:inline-flex;align-items:center;gap:9px;white-space:nowrap;padding:9px 13px;border-radius:13px;font-family:'Space Grotesk';font-weight:700;font-size:13px;letter-spacing:.13em;text-transform:uppercase;overflow:hidden;isolation:isolate}
+  .badge::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.62) 47%,transparent 60%);background-size:260% 100%;animation:shine 3.8s ease-in-out infinite}
+  @keyframes shine{0%{background-position:160% 0}55%,100%{background-position:-70% 0}}
+  .badge svg{flex:none;width:17px;height:17px}
+  .b-std{background:linear-gradient(135deg,#F4FFC4 0%,#D4FF3A 46%,#9BC21F 100%);color:#1F2A00;box-shadow:0 0 0 1.5px rgba(232,255,150,.5),0 0 18px rgba(212,255,58,.35)}
+  .b-reco{background:linear-gradient(135deg,#FF9CC0 0%,#FF1F6B 48%,#B80F4A 100%);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25);box-shadow:0 0 0 1.5px rgba(255,160,198,.6),0 0 22px 4px rgba(255,31,107,.45),0 0 56px 10px rgba(255,31,107,.18)}
+  .b-vip{background:linear-gradient(135deg,#FFF3C2 0%,#FFD25A 38%,#E9A416 62%,#FFE59A 100%);color:#3A2600;text-shadow:0 1px 0 rgba(255,255,255,.55);box-shadow:0 0 0 2px rgba(255,226,140,.55),0 0 22px 4px rgba(255,194,74,.5),0 0 60px 14px rgba(255,194,74,.2)}
+  .plan .head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .plan h3{font-size:22px}
+  .plan .for{font-size:12.5px;color:var(--muted)}
+  .plan .price{margin:16px 0 4px;padding:13px 15px;border-radius:13px;background:var(--tier-soft);border:1px solid var(--line2)}
+  .plan .price b{display:block;font-family:'Space Grotesk';font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--tier)}
+  .plan .price span{display:block;font-family:'Space Grotesk';font-size:19px;font-weight:700;margin-top:3px;color:var(--ink)}
+  .why{margin-top:14px;padding:11px 13px;border-radius:12px;background:rgba(255,31,107,.08);border:1px solid rgba(255,31,107,.25);font-size:13px;color:#F3C2D4}
+  .plan ul{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:9px}
+  .plan li{font-size:14px;padding-left:28px;position:relative;color:#CDD3E0}
+  .plan li.inc{color:var(--ink);font-weight:600}
+  .plan li:before{content:"";position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;background:var(--tier-soft);box-shadow:inset 0 0 0 1px var(--tier)}
+  .plan li:after{content:"";position:absolute;left:6.5px;top:5.5px;width:4px;height:8px;border:solid var(--tier);border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .pick{display:flex;align-items:center;justify-content:center;margin-top:20px;padding:14px;border-radius:13px;font-family:'Space Grotesk';font-weight:700;font-size:15px;text-decoration:none}
+  .std .pick{border:1px solid rgba(212,255,58,.55);color:#D4FF3A;background:rgba(212,255,58,.06)}
+  .reco .pick{background:linear-gradient(135deg,#FF7AA8,#FF1F6B 55%,#C01452);color:#fff;box-shadow:0 10px 26px rgba(255,31,107,.38),inset 0 1px 0 rgba(255,255,255,.3)}
+  .vip .pick{background:linear-gradient(135deg,#FFF3C2,#FFD25A 42%,#E9A416);color:#3A2600;box-shadow:0 10px 26px rgba(255,194,74,.35),inset 0 1px 0 rgba(255,255,255,.55)}
+  .plan .blk{margin-top:18px}
+  .plan .blk h4{font-family:'Space Grotesk';font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--tier);margin-bottom:-6px}
+  .plan .blk li b{color:var(--ink)}
+  .plan .blk.you{padding:14px 15px 15px;border-radius:13px;background:rgba(255,255,255,.03);border:1px dashed var(--line2)}
+  .plan .blk.you h4{color:#AEB6C8}
+  .plan .blk.you li:before{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px #8A93AB}
+  .plan .blk.you li:after{border-color:#AEB6C8}
+  .cmp{margin-top:38px}
+  .cmp h3,.noinc h3{font-size:19px}
+  .cmp .ba .r{font-size:13.5px}
+  .cmp .ba .a{font-size:14px}
+  .noinc{margin-top:22px;padding:20px 20px 18px;border-radius:var(--radius);border:1px solid rgba(240,163,180,.35);background:linear-gradient(158deg,rgba(240,100,130,.10),rgba(0,0,0,.14))}
+  .noinc ul{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:9px}
+  .noinc li{font-size:14px;color:#E1C6CD;padding-left:26px;position:relative}
+  .noinc li b{color:#fff}
+  .noinc li:before{content:"×";position:absolute;left:0;top:-1px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#F5A3B6;box-shadow:inset 0 0 0 1px rgba(245,163,182,.6)}
+  @media(max-width:640px){.cmp .ba.c4 .r{grid-template-columns:1.2fr .7fr .9fr .9fr;gap:6px;padding:11px 12px;font-size:12.5px}.cmp .ba .a{font-size:12.5px}}
+  @media (prefers-reduced-motion:reduce){.badge::before,.offer .dot{animation:none}}
+  /* pagos */
+  .pay{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+  .pay div{display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:13px;text-align:center;font-size:12.5px;color:#C3CAD9;background:linear-gradient(158deg,rgba(255,255,255,.04),rgba(0,0,0,.12)),var(--card);box-shadow:var(--metal-hi)}
+  .pay .big{display:block;font-family:'Space Grotesk';font-size:14px;font-weight:700;margin-bottom:3px;color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}
+  .chip{background:#fff;border-radius:7px;height:28px;padding:0 8px;display:inline-flex;align-items:center;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+  .chip img{height:15px;width:auto;display:block}
+  .chip.nq img{height:22px}.chip.vi img{height:11px}.chip.mc img{height:19px}
+  /* cta */
+  .cta{position:relative;border-radius:var(--radius);padding:28px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;overflow:hidden;background:var(--orange-grad);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 16px 40px rgba(236,139,46,.35)}
+  .cta::after{content:"";position:absolute;top:0;left:-20%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);pointer-events:none}
+  .cta h2{color:#231400;margin:0;position:relative} .cta .u{color:#5a3a0c;font-size:14.5px;position:relative;max-width:440px;margin-top:6px}
+  .btn{display:inline-flex;align-items:center;background:linear-gradient(180deg,#131a2a,#070b15);color:#fff;font-weight:700;font-size:15px;padding:15px 28px;border-radius:999px;text-decoration:none;font-family:'Space Grotesk';position:relative;z-index:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 20px rgba(0,0,0,.4)}
+  .btn.hero-b{background:var(--orange-grad);color:#231400;box-shadow:0 10px 26px rgba(236,139,46,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+  .btn.ghost{background:transparent;border:1px solid var(--line2);box-shadow:none}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .gl{width:1.05em;height:1.05em;display:inline-block;vertical-align:-.17em;margin-right:.45em;fill:currentColor}
+  footer{padding:24px 0 42px;color:var(--faint);font-size:12px;border-top:1px solid var(--line);margin-top:20px;position:relative;z-index:1}
+  footer b{color:var(--muted)} footer a{color:inherit}
+  footer .wrap{text-align:center}
+  .foot-logo{display:block;width:150px;height:auto;margin:0 auto 12px;border-radius:10px}
+  .wafab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transform:translateY(16px);pointer-events:none;transition:.25s}
+  .wafab.on{opacity:1;transform:none;pointer-events:auto}
+  .wafab .gl{width:28px;height:28px;margin:0}
+  @media(max-width:640px){
+    .mx,.mx.three,.pay,.grid2{grid-template-columns:1fr}
+    .trip{grid-template-columns:1fr 1fr}
+    .bars{gap:3px;height:180px}.lbls{gap:3px}.bar i{display:none}.bar.us i{display:block;font-size:10.5px}
+    .lbls span{font-size:9.5px}.lbls span:nth-child(even){visibility:hidden}
+    .ba .r{grid-template-columns:1.2fr .7fr .7fr .9fr .6fr;font-size:12.5px;padding:11px 12px;gap:6px}
+    .ba .r.hd{font-size:9px;letter-spacing:.06em}
+    .ba .a{font-size:15px}
+    .flow .ar{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><img class="bico" src="img/favicon.png" alt="" width="26" height="26"> IMPULDATA</div>
+    <div class="r">Para Marcela Cárdenas</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="section hero">
+  <div class="wrap">
+    <div class="clogo"><img src="img/logo-aej.png" alt="Arte en su Jardín"><span>Arte en su Jardín · Diagnóstico digital, diciembre 2026</span></div><br>
+    <span class="eyebrow">Diagnóstico Digital · Paisajismo y jardines</span>
+    <h1>Marcela, tu jardín ya enamora. Ahora hagamos que te <span class="orange">traiga clientes</span>.</h1>
+    <p>En siete semanas, siete veces más gente te está viendo en Instagram que el año pasado. Lo que falta es el camino de esa atención a tu WhatsApp, y alguien que responda, agende y haga el seguimiento todos los días.</p>
+    <div class="meta"><span>📍 Barranquilla</span><span>@arteensujardin</span><span>Datos verificados · Dic 2026</span></div>
+    <div class="btns">
+      <a class="btn hero-b" href="https://wa.me/573009872430?text=Hola%20Tat%C3%A1n%2C%20soy%20Marcela.%20Vi%20el%20diagn%C3%B3stico%20y%20quiero%20hablar%20del%20Sistema%20Comercial." target="_blank" rel="noopener"><svg class="gl" aria-hidden="true" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 .5C5.7.5.5 5.7.5 12c0 2 .5 4 1.5 5.7L.4 23.5l6-1.6c1.7.9 3.6 1.4 5.6 1.4 6.3 0 11.5-5.2 11.5-11.5S18.3.5 12 .5z"/></svg>Hablemos por WhatsApp</a>
+      <a class="btn ghost" href="#sistema">Ver el sistema</a>
+    </div>
+  </div>
+</header>
+
+<!-- SLOT VIDEO -->
+<section class="section" style="padding-top:8px">
+  <div class="wrap">
+    <div class="slot v">
+      <span class="tag">▶ Tu reel · 28 segundos</span>
+      <h3>Los colibríes en el recreo</h3>
+      <p>Muestra ImpulData publicada el 7-nov-2026: 1.463 vistas y 1.242 personas alcanzadas. Tu reel más visto de los últimos dos años.</p>
+      <div class="frame vert media big"><video data-dur="28.5" src="videos/colibries.mp4" poster="videos/colibries.jpg" playsinline muted loop preload="metadata"></video></div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICAS -->
+<section class="section" id="resultados">
+  <div class="wrap">
+    <span class="eyebrow g">Lo que ya logramos</span>
+    <h2>Tu Instagram creció más en siete semanas que en todo el año anterior</h2>
+    <p class="lead">Medido directamente en tu cuenta de negocio de Instagram. ImpulData empezó a publicar el 16 de octubre de 2026.</p>
+    <div class="mx three">
+      <div class="c g"><div class="n">×7,3</div><div class="l">Vistas al mes frente a tu promedio del año anterior.</div></div>
+      <div class="c o"><div class="n">×14,7</div><div class="l">Interacciones al mes frente al año anterior.</div></div>
+      <div class="c r"><div class="n">0</div><div class="l">Toques al botón de contacto de tu perfil en 24 meses.</div></div>
+    </div>
+    <div class="chart">
+      <h3>Vistas de tu contenido en Instagram, por mes</h3>
+      <p class="sub">De septiembre de 2025 a noviembre de 2026</p>
+      <div class="bars" id="bars"></div>
+      <div class="lbls" id="lbls"></div>
+      <div class="legend"><span><b style="background:#2a3550"></b>Antes de ImpulData</span><span><b style="background:var(--green)"></b>Con ImpulData (octubre incluye dos semanas previas)</span><span><b style="background:none;border-top:2px dashed #EC8B2E;border-radius:0;height:0;width:16px"></b>Tu promedio del año anterior: 1.583</span></div>
+    </div>
+    <div class="ba">
+      <div class="r hd"><span>Tu Instagram</span><span>Promedio año anterior</span><span>30 días antes</span><span>30 días con ImpulData</span><span style="text-align:right">Cambio</span></div>
+      <div class="r"><span>Vistas</span><span class="b">1.583</span><span class="b">299</span><span class="a">11.629</span><span class="up">×7,3</span></div>
+      <div class="r"><span>Interacciones</span><span class="b">60</span><span class="b">6</span><span class="a">880</span><span class="up">×14,7</span></div>
+      <div class="r"><span>Visitas a tu perfil</span><span class="b">54</span><span class="b">68</span><span class="a">357</span><span class="up">×6,6</span></div>
+      <div class="r"><span>Veces compartido</span><span class="b">2</span><span class="b">0</span><span class="a">88</span><span class="up">×44</span></div>
+      <div class="r"><span>Toques al botón de contacto</span><span class="b">0</span><span class="b">0</span><span class="a">0</span><span class="zero">sin cambio</span></div>
+      <div class="note">Fuente: estadísticas de Instagram de @arteensujardin consultadas el 6-dic-2026. Año anterior: octubre de 2025 a septiembre de 2026. Primeros 30 días: 16-oct a 14-nov-2026.</div>
+    </div>
+    <div class="ba c4">
+      <div class="r hd"><span>Noviembre contra noviembre</span><span>2025</span><span>2026</span><span style="text-align:right">Cambio</span></div>
+      <div class="r"><span>Vistas</span><span class="b">2.128</span><span class="a">6.106</span><span class="up">×2,9</span></div>
+      <div class="r"><span>Interacciones</span><span class="b">62</span><span class="a">295</span><span class="up">×4,8</span></div>
+      <div class="r"><span>Visitas al perfil</span><span class="b">52</span><span class="a">176</span><span class="up">×3,4</span></div>
+      <div class="r"><span>Personas alcanzadas</span><span class="b">407</span><span class="a">2.149</span><span class="up">×5,3</span></div>
+    </div>
+    <h3 style="font-size:18px;margin-top:30px">Tus piezas que más funcionaron</h3>
+    <div class="tops">
+      <a class="topi" href="https://www.instagram.com/reel/Dfcshn7Eabz/" target="_blank" rel="noopener"><span>Colibríes en el recreo<small>7-nov · 1.242 personas alcanzadas</small></span><b>1.463</b></a>
+      <a class="topi" href="https://www.instagram.com/reel/DfKPJmpKzpH/" target="_blank" rel="noopener"><span>Nueva temporada<small>31-oct · compartido 65 veces</small></span><b>1.377</b></a>
+      <a class="topi" href="https://www.instagram.com/reel/DfuvvxXqNAd/" target="_blank" rel="noopener"><span>Capacitación de jardineros<small>14-nov</small></span><b>1.121</b></a>
+    </div>
+    <p class="src">Vistas de cada reel. Tu mejor reel de los 12 meses anteriores tuvo 729.</p>
+  </div>
+</section>
+
+<!-- FUGAS -->
+<section class="section alt" id="hallazgos">
+  <div class="wrap">
+    <span class="eyebrow">Tu diagnóstico</span>
+    <h2>Ya tienes la atención. Lo que se pierde pasa después.</h2>
+    <p class="lead" style="margin-bottom:18px">Tres fugas que hoy no se ven en ningún reporte y explican por qué más vistas todavía no se notan en la caja.</p>
+    <div class="ind">
+      <div class="row"><div class="num">01</div><div class="t">Nadie llega a tu WhatsApp desde el perfil</div><div class="d bad">En 24 meses seguidos el botón de contacto de tu perfil tiene cero toques. La gente te ve, le gusta, comparte… y no tiene un camino claro para pedirte una visita.</div></div>
+      <div class="row"><div class="num">02</div><div class="t">Nadie está contando las consultas</div><div class="d bad">No se sabe cuántas personas escriben, qué piden, de qué publicación vienen, cuántas cotizan ni cuántas cierran. Sin ese dato no sabes qué contenido te trae plata.</div></div>
+      <div class="row"><div class="num">03</div><div class="t">Sin Karen, todo vuelve a ti</div><div class="d bad">Responder, agendar visitas, mandar cotizaciones y hacer el seguimiento cae otra vez en tus manos, al mismo tiempo que diseñas y supervisas los jardines.</div></div>
+      <div class="row"><div class="num">04</div><div class="t">Tu mayor activo, ya funcionando</div><div class="d good">Tu contenido ya conecta: vistas ×7,3, compartidos ×44 y tres reels por encima de mil vistas en un mes. La materia prima está; falta convertirla.</div></div>
+    </div>
+    <div class="costo"><b>Lo que esto cuesta:</b> una consulta de un conjunto, un hotel o una constructora que se responde al otro día ya habló con otro jardinero. Esa pérdida no aparece en ningún lado, pero se repite cada semana.</div>
+  </div>
+</section>
+
+<!-- SISTEMA -->
+<section class="section" id="sistema">
+  <div class="wrap">
+    <span class="eyebrow g">La solución</span>
+    <h2>Un solo sistema comercial para Arte en su Jardín</h2>
+    <p class="lead" style="margin-bottom:18px">No tienes que repartir la plata entre "la agenda de trabajos" y "las redes". Es una sola cosa, que trabaja de punta a punta, con un solo pago al mes.</p>
+    <div class="ind">
+      <div class="row"><div class="num">01</div><div class="t">Atraer · Contenido que vende</div><div class="d">Lo que ya funciona, ahora con un objetivo comercial por trimestre.</div><ul><li>Videos cortos y publicaciones de fotos que terminan invitando a escribirte</li><li>Nosotros escribimos lo que dice cada pieza</li><li>Anuncios pagados dirigidos a quien contrata</li></ul></div>
+      <div class="row"><div class="num">02</div><div class="t">Atender · WhatsApp que no deja ir a nadie</div><div class="d">El camino del perfil al chat, y cada consulta registrada.</div><ul><li>Botón y enlace de WhatsApp medidos</li><li>Respuestas listas para cada servicio</li><li>Una hoja donde queda quién escribió, qué pidió y por qué publicación llegó</li></ul></div>
+      <div class="row"><div class="num">03</div><div class="t">Operar · Tu agenda de trabajos, ya incluida</div><div class="d">Lo que hacía Karen, ordenado en un solo lugar.</div><ul><li>Visitas y diagnósticos agendados</li><li>Trabajos y equipo asignados</li><li>Cotizaciones con seguimiento</li></ul></div>
+      <div class="row"><div class="num">04</div><div class="t">Medir · Cuánto te entró, cada mes</div><div class="d">Un informe en pesos, no en likes.</div><ul><li>Consultas, visitas, cotizaciones y cierres</li><li>Qué publicación trajo cada cliente</li><li>Reunión mensual de 45 minutos</li></ul></div>
+    </div>
+    <div class="mx">
+      <div class="c o"><h3>Tú haces</h3><p>Lo que nadie más puede hacer: diseñar los jardines, atender a tus clientes en la visita, grabar lo que pasa en las obras y corregir los datos del negocio.</p></div>
+      <div class="c g"><h3>Nosotros hacemos</h3><p>Todo lo demás: el contenido, los anuncios, el camino al WhatsApp, el orden de la agenda y las cotizaciones, el seguimiento y el informe de cada mes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- UN MARTES -->
+<section class="section alt">
+  <div class="wrap">
+    <span class="eyebrow">Así funcionaría</span>
+    <h2>Un martes cualquiera, con el sistema andando</h2>
+    <div class="flow" style="margin-top:16px">
+      <div class="b"><div class="k">8:10 a. m.</div><div class="v">La ve en Instagram</div><p>La administradora de un conjunto ve tu reel del antes y después de una zona común.</p></div>
+      <div class="ar">→</div>
+      <div class="b"><div class="k">8:12 a. m.</div><div class="v">Te escribe</div><p>Toca el botón de WhatsApp y recibe respuesta en minutos.</p></div>
+      <div class="ar">→</div>
+      <div class="b"><div class="k">8:30 a. m.</div><div class="v">Visita agendada</div><p>Queda en tu agenda del sistema, con dirección y contacto.</p></div>
+    </div>
+    <div class="flow" style="margin-top:10px">
+      <div class="b"><div class="k">Viernes</div><div class="v">Cotización y seguimiento</div><p>Sale el mismo día y el sistema recuerda el seguimiento a los tres días.</p></div>
+      <div class="ar">→</div>
+      <div class="b"><div class="k">Fin de mes</div><div class="v">Lo ves en pesos</div><p>Tu informe muestra el contrato cerrado y de qué reel vino.</p></div>
+    </div>
+    <span class="illu">Ejemplo ilustrativo</span>
+  </div>
+</section>
+
+<!-- MUESTRAS -->
+<section class="section">
+  <div class="wrap">
+    <span class="eyebrow g">El nivel de tu contenido</span>
+    <h2>Dos muestras hechas con tu material</h2>
+    <p class="lead" style="margin-bottom:16px">Piezas producidas por ImpulData. Este es el acabado que lleva tu cuenta.</p>
+    <div class="slot v">
+      <span class="tag">▶ Muestras ImpulData</span>
+      <h3>Una que emociona, otra que vende un servicio</h3>
+      <p>Tu material real, con ritmo, subtítulos y un cierre que lleva a WhatsApp.</p>
+      <div class="trip" style="grid-template-columns:1fr 1fr;max-width:560px;margin:16px auto 0">
+        <div><div class="frame vert media"><video data-dur="28.5" src="videos/colibries.mp4" poster="videos/colibries.jpg" playsinline muted loop preload="none"></video></div><div class="cap"><b>La historia que emociona</b> · un colegio, los niños y los colibríes en el recreo</div></div>
+        <div><div class="frame vert media"><video data-dur="34" src="videos/guarderia.mp4" poster="videos/guarderia.jpg" playsinline muted loop preload="none"></video></div><div class="cap"><b>Guardería de plantas</b> · un servicio nuevo contado en 34 segundos, publicado el 2-dic-2026</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAN DE CONTENIDO -->
+<section class="section alt">
+  <div class="wrap">
+    <span class="eyebrow">El plan</span>
+    <h2>Tu contenido en 5 formatos, todos con salida a WhatsApp</h2>
+    <p class="lead" style="margin-bottom:18px">Pensado para tu línea de mayor valor: paisajismo y mantenimiento para conjuntos, hoteles, colegios y empresas. Si escoges otra línea para el trimestre, se ajustan los temas, no el método.</p>
+    <div class="card"><div class="ic">1</div><div><h3>Antes y después</h3><p>Una zona común, un lobby o una fachada transformados en 15 segundos.</p></div></div>
+    <div class="card"><div class="ic">2</div><div><h3>Marcela responde</h3><p>Una duda real de un administrador y cómo la resuelves.</p></div></div>
+    <div class="card"><div class="ic">3</div><div><h3>Proyecto real</h3><p>Lo que hiciste para un cliente, siempre con su permiso.</p></div></div>
+    <div class="card"><div class="ic">4</div><div><h3>Cuánto cuesta no cuidarlo</h3><p>Lo que pierde un jardín sin mantenimiento, en plata y en imagen.</p></div></div>
+    <div class="card"><div class="ic">5</div><div><h3>Tu equipo en acción</h3><p>Jardineros capacitados, orden y cumplimiento: lo que compra una empresa.</p></div></div>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section class="section">
+  <div class="wrap">
+    <div class="guar">
+      <span class="eyebrow g">Garantía</span>
+      <h3>Garantía de 30 días sobre el trabajo. Si no cumple lo acordado, lo rehacemos sin costo.</h3>
+      <p>No prometemos un número de ventas: prometemos medirlas contigo cada mes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLANES -->
+<section class="section alt" id="planes">
+  <div class="wrap">
+    <span class="eyebrow" style="background:linear-gradient(180deg,#EEFFB0,#D4FF3A 60%,#9bc21f);-webkit-background-clip:text;background-clip:text;color:transparent">La propuesta</span>
+    <h2>Escoge cómo arrancar</h2>
+    <p class="lead" style="margin-bottom:0">Los tres son el mismo sistema y los tres incluyen tu agenda de trabajos en el pago mensual. Lo que cambia es cuántas publicaciones salen y cuánto del trabajo diario hacemos nosotros.</p>
+    <div class="offer"><span class="dot"></span>Arranque en diciembre si decides en 7 días hábiles</div>
+    <div class="plans">
+      <div class="plan std">
+        <span class="badge b-std"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Para empezar</span>
+        <div class="head"><h3>Sistema Base</h3><span class="for">Mantener la presencia y empezar a medir</span></div>
+        <div class="price"><b>Inversión mensual</b><span>La revisamos juntos en la reunión</span></div>
+        <div class="blk"><h4>Lo que recibes cada mes</h4>
+        <ul>
+          <li><b>6 publicaciones listas</b> en tu Instagram: 3 videos cortos y 3 publicaciones de fotos para deslizar. Más o menos una cada 5 días.</li>
+          <li>Cada publicación sale con su texto escrito, revisado por ti y publicada por nosotros.</li>
+          <li>Tu agenda de trabajos (el programa de visitas, trabajos y cotizaciones que ya tienes) incluida en el pago, para que la uses cuando quieras.</li>
+          <li>Una hoja sencilla para anotar a cada persona que te escribe: quién es, qué pidió y por qué publicación llegó.</li>
+          <li>Un informe al mes, en una página: qué se publicó, cuánta gente lo vio y cuántas personas escribieron.</li>
+        </ul></div>
+        <div class="blk you"><h4>Lo que haces tú</h4>
+        <ul>
+          <li>Mandarnos fotos y videos de tus obras, grabados con el celular.</li>
+          <li>Aprobar cada publicación en 48 horas.</li>
+          <li>Responder tu WhatsApp y anotar en la hoja a quien te escriba.</li>
+        </ul></div>
+        <a class="pick" href="https://wa.me/573009872430?text=Hola%20Tat%C3%A1n%2C%20soy%20Marcela.%20Me%20interesa%20el%20Sistema%20Base." target="_blank" rel="noopener"><svg class="gl" aria-hidden="true" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 .5C5.7.5.5 5.7.5 12c0 2 .5 4 1.5 5.7L.4 23.5l6-1.6c1.7.9 3.6 1.4 5.6 1.4 6.3 0 11.5-5.2 11.5-11.5S18.3.5 12 .5z"/></svg>Quiero el Base</a>
+      </div>
+      <div class="plan reco">
+        <span class="badge b-reco"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>Recomendado para ti</span>
+        <div class="head"><h3>Sistema Comercial</h3><span class="for">Que la gente que ya te ve se vuelva cliente</span></div>
+        <div class="price"><b>Inversión mensual</b><span>La revisamos juntos en la reunión</span></div>
+        <div class="why">Arregla lo que hoy se pierde: que quien ve tus jardines te pueda escribir con un toque, que nadie se quede sin respuesta y que sepas cada mes cuánta plata entró por ahí.</div>
+        <div class="blk"><h4>Lo que recibes cada mes</h4>
+        <ul>
+          <li><b>8 publicaciones listas</b> en tu Instagram: 4 videos cortos y 4 publicaciones de fotos para deslizar. Dos por semana, todas pensadas para conseguir clientes.</li>
+          <li>Nosotros escribimos lo que dice cada video y cada texto. Tú solo revisas que los datos de tu negocio estén bien.</li>
+          <li>Anuncios pagados en Instagram y Facebook: los armamos, los vigilamos y los ajustamos para que lleguen a administradores, hoteles, colegios y empresas.</li>
+          <li>Un botón en tu perfil y un enlace en cada publicación que llevan directo a tu WhatsApp, y que nos dicen cuántas personas llegaron por cada una.</li>
+          <li>Respuestas listas para copiar y pegar a las preguntas de siempre: precios, visitas, zonas que atiendes.</li>
+          <li>Nosotros dejamos montada la hoja donde queda cada persona que te escribe, y la revisamos contigo.</li>
+          <li>Tu agenda de trabajos incluida y organizada con tu forma real de trabajar: visitas, trabajos y cotizaciones en un solo lugar.</li>
+          <li>2 capacitaciones para ti y tu equipo, para usar la agenda y la hoja.</li>
+          <li>Un informe al mes que habla en pesos: cuántas personas escribieron, cuántas visitas, cuántas cotizaciones y cuántos trabajos se cerraron. Y una reunión de 45 minutos para revisarlo.</li>
+        </ul></div>
+        <div class="blk you"><h4>Lo que haces tú</h4>
+        <ul>
+          <li>Mandarnos fotos y videos de tus obras, grabados con el celular.</li>
+          <li>Aprobar cada publicación en 48 horas.</li>
+          <li>Responder tu WhatsApp con las respuestas listas y atender las visitas.</li>
+        </ul></div>
+        <a class="pick" href="https://wa.me/573009872430?text=Hola%20Tat%C3%A1n%2C%20soy%20Marcela.%20Me%20interesa%20el%20Sistema%20Comercial." target="_blank" rel="noopener"><svg class="gl" aria-hidden="true" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 .5C5.7.5.5 5.7.5 12c0 2 .5 4 1.5 5.7L.4 23.5l6-1.6c1.7.9 3.6 1.4 5.6 1.4 6.3 0 11.5-5.2 11.5-11.5S18.3.5 12 .5z"/></svg>Quiero el Comercial</a>
+      </div>
+      <div class="plan vip">
+        <span class="badge b-vip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 7.5 7.5 11 12 4l4.5 7L21 7.5 19 19H5z"/></svg>Equipo completo</span>
+        <div class="head"><h3>Equipo Comercial Completo</h3><span class="for">Soltar el día a día comercial y dedicarte a los jardines</span></div>
+        <div class="price"><b>Inversión mensual</b><span>La revisamos juntos en la reunión</span></div>
+        <div class="blk"><h4>Lo que recibes cada mes</h4>
+        <ul>
+          <li><b>Todo lo del Sistema Comercial</b>, más:</li>
+          <li><b>1 publicación más al mes</b> para mostrar tu marca y tu arte (9 en total).</li>
+          <li>Nosotros contestamos primero tu WhatsApp en horario de oficina, para que nadie se quede esperando.</li>
+          <li>Agendamos las visitas por ti, directo en tu agenda de trabajos.</li>
+          <li>Le hacemos seguimiento a cada cotización hasta que el cliente diga sí o no.</li>
+          <li>Capacitamos a la persona que entre a reemplazar a Karen, si decides contratar a alguien.</li>
+          <li>Informe cada 15 días, y la reunión de cada mes.</li>
+        </ul></div>
+        <div class="blk you"><h4>Lo que haces tú</h4>
+        <ul>
+          <li>Mandarnos fotos y videos de tus obras y aprobar en 48 horas.</li>
+          <li>Ir a las visitas y hacer los jardines. Lo demás corre por nuestra cuenta.</li>
+        </ul></div>
+        <a class="pick" href="https://wa.me/573009872430?text=Hola%20Tat%C3%A1n%2C%20soy%20Marcela.%20Me%20interesa%20el%20Equipo%20Comercial%20Completo." target="_blank" rel="noopener"><svg class="gl" aria-hidden="true" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 .5C5.7.5.5 5.7.5 12c0 2 .5 4 1.5 5.7L.4 23.5l6-1.6c1.7.9 3.6 1.4 5.6 1.4 6.3 0 11.5-5.2 11.5-11.5S18.3.5 12 .5z"/></svg>Quiero el Equipo completo</a>
+      </div>
+    </div>
+    <div class="cmp">
+      <h3>Los tres planes, lado a lado</h3>
+      <div class="ba c4">
+        <div class="r hd"><span>Cada mes</span><span>Base</span><span>Comercial</span><span>Completo</span></div>
+        <div class="r"><span>Videos cortos</span><span class="b">3</span><span class="a">4</span><span class="a">4</span></div>
+        <div class="r"><span>Publicaciones de fotos para deslizar</span><span class="b">3</span><span class="a">4</span><span class="a">4</span></div>
+        <div class="r"><span>Publicación de marca y arte</span><span class="b">—</span><span class="b">—</span><span class="a">1</span></div>
+        <div class="r"><span>Anuncios pagados manejados por nosotros</span><span class="b">—</span><span class="a">Sí</span><span class="a">Sí</span></div>
+        <div class="r"><span>Botón y enlace directo a tu WhatsApp</span><span class="b">—</span><span class="a">Sí</span><span class="a">Sí</span></div>
+        <div class="r"><span>Quién contesta el WhatsApp</span><span class="b">Tú</span><span class="b">Tú, con respuestas listas</span><span class="a">Nosotros primero</span></div>
+        <div class="r"><span>Quién agenda visitas y sigue cotizaciones</span><span class="b">Tú</span><span class="b">Tú</span><span class="a">Nosotros</span></div>
+        <div class="r"><span>Tu agenda de trabajos incluida</span><span class="a">Sí</span><span class="a">Sí, organizada contigo</span><span class="a">Sí, organizada contigo</span></div>
+        <div class="r"><span>Capacitaciones</span><span class="b">—</span><span class="a">2</span><span class="a">2 + a tu nueva persona</span></div>
+        <div class="r"><span>Informe</span><span class="b">1 al mes</span><span class="a">1 al mes, en pesos, con reunión</span><span class="a">Cada 15 días, con reunión</span></div>
+      </div>
+    </div>
+    <div class="noinc">
+      <h3>Lo que ningún plan incluye</h3>
+      <ul>
+        <li><b>La plata de los anuncios.</b> Se le paga directo a Meta (Instagram y Facebook), no a nosotros.</li>
+        <li><b>Ir a grabar a tus obras.</b> Tú grabas con el celular y nosotros lo convertimos en publicaciones.</li>
+        <li><b>Publicaciones de otras líneas</b> (guardería, fundación, eventos) fuera del objetivo del trimestre. Las ideas nuevas se anotan y se deciden en la reunión del mes.</li>
+        <li><b>Cambios de fondo después de aprobar</b> una publicación. Antes de aprobar puedes pedir los ajustes que hagan falta en una sola ronda.</li>
+      </ul>
+    </div>
+    <p class="src">La plata de los anuncios se paga directo a Meta y no hace parte del pago mensual. Compromiso mínimo de 3 meses: al tercer mes medimos juntos y decides seguir, cambiar de objetivo o parar.</p>
+    <div class="pay">
+      <div><span class="big">Directo</span>Transferencia, Nequi o QR Bre-B<span class="chips"><span class="chip nq"><img src="img/logo-nequi.png" alt="Nequi" loading="lazy"></span><span class="chip bb"><img src="img/logo-breb.png" alt="Bre-B" loading="lazy"></span><span class="chip bc"><img src="img/logo-bancolombia.png" alt="Bancolombia" loading="lazy"></span></span></div>
+      <div><span class="big">Tarjeta</span>Link de pago seguro, a cuotas de tu banco<span class="chips"><span class="chip vi"><img src="img/logo-visa.svg" alt="Visa" loading="lazy"></span><span class="chip mc"><img src="img/logo-mastercard.svg" alt="Mastercard" loading="lazy"></span></span></div>
+      <div><span class="big">4 cuotas</span>0 % de interés con Bancolombia, sujeto a aprobación<span class="chips"><span class="chip bc"><img src="img/logo-bancolombia.png" alt="Bancolombia" loading="lazy"></span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACUERDOS -->
+<section class="section">
+  <div class="wrap">
+    <span class="eyebrow">Cómo trabajamos juntos</span>
+    <h2>Cinco acuerdos que hacen que funcione</h2>
+    <div class="grid2" style="margin-top:16px">
+      <div class="card"><div class="ic o">1</div><div><h3>Un objetivo por trimestre</h3><p>Escogemos la línea que más plata te deja y todo el contenido empuja hacia ahí.</p></div></div>
+      <div class="card"><div class="ic o">2</div><div><h3>Nosotros escribimos el guion</h3><p>Tú aportas el material y corriges datos del negocio: precios, nombres, servicios.</p></div></div>
+      <div class="card"><div class="ic o">3</div><div><h3>Aprobación en 48 horas</h3><p>Cuando una aprobación se demora, los números bajan. Si no hay respuesta, se publica.</p></div></div>
+      <div class="card"><div class="ic o">4</div><div><h3>Un solo canal de pedidos</h3><p>Las ideas nuevas se anotan y se revisan en la reunión del mes.</p></div></div>
+      <div class="card"><div class="ic o">5</div><div><h3>Tu equipo registra</h3><p>Cada consulta queda anotada. Sin ese dato no hay informe en pesos.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FLUJO + CTA -->
+<section class="section alt">
+  <div class="wrap">
+    <span class="eyebrow">Después, tu canal funcionando</span>
+    <div class="flow">
+      <div class="b"><div class="k">Atraer</div><div class="v">Contenido que vende</div></div>
+      <div class="ar">→</div>
+      <div class="b"><div class="k">Atender</div><div class="v">WhatsApp y agenda</div></div>
+      <div class="ar">→</div>
+      <div class="b"><div class="k">Operar</div><div class="v">Visitas y cotizaciones</div></div>
+      <div class="ar">→</div>
+      <div class="b"><div class="k">Medir</div><div class="v">Informe en pesos</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:8px" id="final">
+  <div class="wrap">
+    <div class="cta">
+      <div><h2>Hablemos 30 minutos</h2><div class="u">Te muestro esto en pantalla, escogemos juntos la línea de negocio para enero, febrero y marzo, y dejamos el sistema andando antes de fin de año.</div></div>
+      <a class="btn" href="https://wa.me/573009872430?text=Hola%20Tat%C3%A1n%2C%20soy%20Marcela.%20Agendemos%20los%2030%20minutos%20para%20ver%20el%20sistema." target="_blank" rel="noopener" data-cta="whatsapp-impuldata"><svg class="gl" aria-hidden="true" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 .5C5.7.5.5 5.7.5 12c0 2 .5 4 1.5 5.7L.4 23.5l6-1.6c1.7.9 3.6 1.4 5.6 1.4 6.3 0 11.5-5.2 11.5-11.5S18.3.5 12 .5z"/></svg>Agendar por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img class="foot-logo" src="img/logo-impuldata.webp" alt="ImpulData" width="150" height="42">
+    IMPULDATA · Diagnóstico Digital &nbsp;·&nbsp; La dirige <b>Jonathan Alvarado</b>, con un sistema propio de IA que verifica cada cifra.<br>
+    Preparado para Marcela Cárdenas · Arte en su Jardín · Diciembre 2026<br>
+    <a href="https://wa.me/573009872430" target="_blank" rel="noopener">WhatsApp +57 300 987 2430</a> &nbsp;·&nbsp; <a href="https://impuldata.com" target="_blank" rel="noopener">impuldata.com</a>
+  </div>
+</footer>
+
+<a class="wafab" href="https://wa.me/573009872430?text=Hola%20Tat%C3%A1n%2C%20soy%20Marcela.%20Vi%20mi%20diagn%C3%B3stico%20digital%20y%20quiero%20hablar." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg class="gl" aria-hidden="true" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 .5C5.7.5.5 5.7.5 12c0 2 .5 4 1.5 5.7L.4 23.5l6-1.6c1.7.9 3.6 1.4 5.6 1.4 6.3 0 11.5-5.2 11.5-11.5S18.3.5 12 .5z"/></svg></a>
+
+<script>
+(function(){
+  var views=[["sep",2469],["oct",2671],["nov",2128],["dic",1593],["ene",1250],["feb",754],["mar",2866],["abr",445],["may",2201],["jun",1199],["jul",2414],["ago",830],["sep",644],["oct",7630],["nov",6106]];
+  var max=8000,fmt=function(n){return n.toLocaleString('es-CO')};
+  document.getElementById('bars').innerHTML=views.map(function(v,i){return '<div class="bar'+(i>=13?' us':'')+'" style="height:'+(v[1]/max*100).toFixed(1)+'%"><i>'+fmt(v[1])+'</i></div>'}).join('')+'<div class="avg" style="bottom:'+(1583/max*100).toFixed(1)+'%"><em>promedio 1.583</em></div>';
+  document.getElementById('lbls').innerHTML=views.map(function(v,i){return '<span>'+v[0]+(i===0?' 25':i===4?' 26':'')+'</span>'}).join('');
+  var f=document.querySelector(".wafab"),c=document.querySelector('[data-cta="whatsapp-impuldata"]'),vis=false;
+  if(c&&'IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting;t()}).observe(c)}
+  function t(){f.classList.toggle("on",scrollY>700&&!vis)}addEventListener("scroll",t,{passive:true});t();
+})();
+</script>
+<style>
+  .vov{position:absolute;z-index:6;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:inherit}
+  .vov .pb{width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 10px 28px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;position:relative;transition:transform .2s ease,opacity .2s ease}
+  .vov .pb:before{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid rgba(255,255,255,.85);animation:vring 1.8s ease-out infinite}
+  .vov .pb svg{width:28px;height:28px;margin-left:4px;fill:#EC8B2E}
+  .vov:hover .pb{transform:scale(1.07)}
+  .vov .lb{position:absolute;left:10px;bottom:10px;background:rgba(15,18,28,.8);color:#fff;font:700 12.5px/1 Inter,system-ui,sans-serif;padding:8px 11px;border-radius:999px;white-space:nowrap;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  .vov.is-muted .pb,.vov.is-sound .pb{opacity:0;transform:scale(.6);pointer-events:none}
+  .vov.is-paused{background:radial-gradient(circle at center,rgba(0,0,0,.18),rgba(0,0,0,.05) 60%,transparent)}
+  .vov.is-sound .lb{opacity:.55}
+  @keyframes vring{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.vov .pb:before{animation:none}}
+</style>
+<script>
+(function(){
+  var all=[];function fmt(s){s=Math.round(s||0);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+  [].slice.call(document.querySelectorAll('video')).forEach(function(v){
+    v.muted=true;v.loop=true;v.setAttribute('playsinline','');
+    var p=v.parentElement;var o=document.createElement('div');o.className='vov is-paused';o.setAttribute('role','button');o.setAttribute('aria-label','Ver video');
+    o.innerHTML='<span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="lb"></span>';p.appendChild(o);
+    var lb=o.querySelector('.lb'),d=v.getAttribute('data-dur');
+    function place(){o.style.left=v.offsetLeft+'px';o.style.top=v.offsetTop+'px';o.style.width=v.offsetWidth+'px';o.style.height=v.offsetHeight+'px';}
+    function state(){var m=v.muted;o.className='vov '+(v.paused?'is-paused':(m?'is-muted':'is-sound'));lb.textContent=v.paused?('▶ Ver video'+(d?' · '+fmt(+d):'')):(m?'🔊 Toca para oír':'❚❚ Toca para pausar');}
+    ['play','playing','pause','volumechange'].forEach(function(e){v.addEventListener(e,state);});
+    v.addEventListener('loadedmetadata',place);
+    o.addEventListener('click',function(ev){ev.preventDefault();if(!v.paused&&!v.muted){v.pause();return;}all.forEach(function(x){if(x!==v)x.muted=true;});if(v.muted)v.currentTime=0;v.muted=false;var r=v.play();if(r&&r.catch)r.catch(function(){});});
+    all.push(v);place();state();
+  });
+  function placeAll(){all.forEach(function(v){v.dispatchEvent(new Event('loadedmetadata'));});}
+  addEventListener('resize',placeAll);addEventListener('load',placeAll);setTimeout(placeAll,1200);
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.paused&&v.muted){var r=v.play();if(r&&r.catch)r.catch(function(){});}}else if(!v.paused)v.pause();});},{threshold:.4});all.forEach(function(v){io.observe(v);});}
+})();
+</script>
+</body>
+</html>
